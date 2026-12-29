@@ -9,16 +9,19 @@
 <main class="app">
 <header><p class="eyebrow">광주광역시 광산구 시범 서비스</p>
 <h1>버리기 전에<br><span>사진 한 장</span>으로 확인해요</h1>
-<p class="intro">헷갈리는 쓰레기를 촬영하거나 사진을 올리면 분리배출 방법을 안내해 드려요.</p></header>
+<p class="intro">사진을 올리면 휴대폰 브라우저에서 무료 AI가 물건을 살펴보고 분리배출 방법을 안내해요.</p></header>
 <section class="panel">
 <label class="upload" for="photo"><span class="camera">📷</span><strong>쓰레기 사진 선택하기</strong>
 <small>휴대폰 카메라 또는 사진첩에서 선택</small><input id="photo" type="file" accept="image/*" capture="environment"></label>
 <img id="preview" alt="선택한 사진 미리보기" hidden>
 <button id="analyze" disabled>분리배출 방법 확인하기</button>
-<p class="hint">물건 한 가지가 잘 보이도록 촬영하면 더 정확해요.</p>
+<p class="hint">첫 분석 때 AI 모델을 내려받아요. 물건 한 가지가 잘 보이도록 촬영하면 더 좋아요.</p>
 </section>
 <section id="result" class="result" aria-live="polite" hidden><h2>분리배출 안내</h2><div id="answer"></div>
-<p class="notice">AI 안내는 참고용입니다. 실제 배출 전 광산구의 최신 배출 기준을 확인해 주세요.</p></section>
-<footer>광산구 빌라·다세대주택 시범용 · 기준은 확인 후 보완됩니다.</footer>
-</main><script type="module" src="/src/main.js"></script>
+<p class="notice">AI가 사진의 모양을 분류한 참고 안내입니다. 재질·오염 상태를 사진만으로 확정할 수 없으니 실제 배출 전 광산구의 최신 기준을 확인해 주세요.</p></section>
+<footer>광산구 빌라·다세대주택 시범용 · 브라우저 내 AI 분석</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1"></script>
+<script type="module" src="/src/main.js"></script>
 </body></html>

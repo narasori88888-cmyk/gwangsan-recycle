@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#285c46"><title>광산구 분리배출 도우미</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<main class="app">
+<header><p class="eyebrow">광주광역시 광산구 시범 서비스</p>
+<h1>버리기 전에<br><span>사진 한 장</span>으로 확인해요</h1>
+<p class="intro">헷갈리는 쓰레기를 촬영하거나 사진을 올리면 분리배출 방법을 안내해 드려요.</p></header>
+<section class="panel">
+<label class="upload" for="photo"><span class="camera">📷</span><strong>쓰레기 사진 선택하기</strong>
+<small>휴대폰 카메라 또는 사진첩에서 선택</small><input id="photo" type="file" accept="image/*" capture="environment"></label>
+<img id="preview" alt="선택한 사진 미리보기" hidden>
+<button id="analyze" disabled>분리배출 방법 확인하기</button>
+<p class="hint">물건 한 가지가 잘 보이도록 촬영하면 더 정확해요.</p>
+</section>
+<section id="result" class="result" aria-live="polite" hidden><h2>분리배출 안내</h2><div id="answer"></div>
+<p class="notice">AI 안내는 참고용입니다. 실제 배출 전 광산구의 최신 배출 기준을 확인해 주세요.</p></section>
+<footer>광산구 빌라·다세대주택 시범용 · 기준은 확인 후 보완됩니다.</footer>
+</main><script type="module" src="/src/main.js"></script>
+</body></html>

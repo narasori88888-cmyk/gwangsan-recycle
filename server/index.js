@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import multer from "multer";
+import path from "node:path";
 import OpenAI from "openai";
 import { region } from "./region-data.js";
 
@@ -13,7 +14,8 @@ const upload = multer({
     callback(null, true);
   }
 });
-app.use(express.static("."));
+app.get("/", (_req, res) => res.sendFile(path.resolve("index.html")));
+app.use("/src", express.static(path.resolve("src")));
 app.get("/api/health", (_req, res) => res.json({ ok: true, apiKeyConfigured: Boolean(process.env.OPENAI_API_KEY) }));
 app.get("/api/region", (_req, res) => res.json(region));
 
@@ -47,4 +49,4 @@ app.post("/api/analyze", upload.single("photo"), async (req, res) => {
 });
 app.use((error, _req, res, _next) => res.status(400).json({ error: error.message || "요청을 처리하지 못했어요." }));
 const port = Number(process.env.PORT || 3001);
-app.listen(port, () => console.log(`광산구 분리배출 도우미 실행 중: http://localhost:${port}`));
+app.listen(port, "0.0.0.0", () => console.log(`광산구 분리배출 도우미 실행 중: http://localhost:${port}`));
